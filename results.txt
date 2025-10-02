@@ -1,0 +1,94 @@
+2025-10-02 19:01:41.513399: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2025-10-02 19:01:44.773309: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2025-10-02 19:01:47.288777: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+Epoch 1/10
+131/131 ━━━━━━━━━━━━━━━━━━━━ 48s 255ms/step - accuracy: 0.8282 - loss: 1.1354 - val_accuracy: 0.8657 - val_loss: 0.5135
+Epoch 2/10
+131/131 ━━━━━━━━━━━━━━━━━━━━ 28s 217ms/step - accuracy: 0.8753 - loss: 0.9700 - val_accuracy: 0.8872 - val_loss: 0.3396
+Epoch 3/10
+131/131 ━━━━━━━━━━━━━━━━━━━━ 30s 229ms/step - accuracy: 0.8928 - loss: 0.8036 - val_accuracy: 0.8736 - val_loss: 0.2827
+Epoch 4/10
+131/131 ━━━━━━━━━━━━━━━━━━━━ 27s 209ms/step - accuracy: 0.9155 - loss: 0.5521 - val_accuracy: 0.9246 - val_loss: 0.1911
+Epoch 5/10
+131/131 ━━━━━━━━━━━━━━━━━━━━ 31s 234ms/step - accuracy: 0.9560 - loss: 0.3349 - val_accuracy: 0.9461 - val_loss: 0.1387
+Epoch 6/10
+131/131 ━━━━━━━━━━━━━━━━━━━━ 29s 223ms/step - accuracy: 0.9734 - loss: 0.2244 - val_accuracy: 0.9763 - val_loss: 0.0821
+Epoch 7/10
+131/131 ━━━━━━━━━━━━━━━━━━━━ 32s 243ms/step - accuracy: 0.9765 - loss: 0.1977 - val_accuracy: 0.9727 - val_loss: 0.0871
+Epoch 8/10
+131/131 ━━━━━━━━━━━━━━━━━━━━ 32s 246ms/step - accuracy: 0.9804 - loss: 0.1716 - val_accuracy: 0.9835 - val_loss: 0.0623
+Epoch 9/10
+131/131 ━━━━━━━━━━━━━━━━━━━━ 30s 229ms/step - accuracy: 0.9885 - loss: 0.1031 - val_accuracy: 0.9849 - val_loss: 0.0563
+Epoch 10/10
+131/131 ━━━━━━━━━━━━━━━━━━━━ 33s 252ms/step - accuracy: 0.9919 - loss: 0.0815 - val_accuracy: 0.9842 - val_loss: 0.0559
+Restoring model weights from the end of the best epoch: 10.
+Model: "sequential"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┓
+┃ Layer (type)                         ┃ Output Shape                ┃         Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━┩
+│ embedding (Embedding)                │ (None, 100, 64)             │         320,000 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ bidirectional (Bidirectional)        │ (None, 100, 128)            │          66,048 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ bidirectional_1 (Bidirectional)      │ (None, 64)                  │          41,216 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dense (Dense)                        │ (None, 64)                  │           4,160 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dropout (Dropout)                    │ (None, 64)                  │               0 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dense_1 (Dense)                      │ (None, 32)                  │           2,080 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dropout_1 (Dropout)                  │ (None, 32)                  │               0 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dense_2 (Dense)                      │ (None, 1)                   │              33 │
+└──────────────────────────────────────┴─────────────────────────────┴─────────────────┘
+ Total params: 1,300,613 (4.96 MB)
+ Trainable params: 433,537 (1.65 MB)
+ Non-trainable params: 0 (0.00 B)
+ Optimizer params: 867,076 (3.31 MB)
+1/1 ━━━━━━━━━━━━━━━━━━━━ 1s 1s/step
+Message: how are you doing today
+Prediction: 0.0028228759765625
+Label: ham
+1/1 ━━━━━━━━━━━━━━━━━━━━ 0s 60ms/step
+Message: sale today! to stop texts call 98912460324
+Prediction: 0.9570894241333008
+Label: spam
+1/1 ━━━━━━━━━━━━━━━━━━━━ 0s 68ms/step
+Message: i dont want to go. can we try it a different day? available sat
+Prediction: 0.0015133137349039316
+Label: ham
+1/1 ━━━━━━━━━━━━━━━━━━━━ 0s 64ms/step
+Message: our new mobile video service is live. just install on your phone to start watching.
+Prediction: 0.9963334202766418
+Label: spam
+1/1 ━━━━━━━━━━━━━━━━━━━━ 0s 62ms/step
+Message: you have won £1000 cash! call to claim your prize.
+Prediction: 0.9975796937942505
+Label: spam
+1/1 ━━━━━━━━━━━━━━━━━━━━ 0s 57ms/step
+Message: i'll bring it tomorrow. don't forget the milk.
+Prediction: 0.0011722426861524582
+Label: ham
+1/1 ━━━━━━━━━━━━━━━━━━━━ 0s 59ms/step
+Message: wow, is your arm alright. that happened to me one time too
+Prediction: 0.004904986824840307
+Label: ham
+1/1 ━━━━━━━━━━━━━━━━━━━━ 0s 59ms/step
+Message: Your confirmation code is 9123.
+Prediction: 0.030299317091703415
+Label: ham
+1/1 ━━━━━━━━━━━━━━━━━━━━ 0s 61ms/step
+Message: Buy 2 new pairs of shoes and get 3. Only 100€. Call 912123123
+Prediction: 0.8415476083755493
+Label: spam
+1/1 ━━━━━━━━━━━━━━━━━━━━ 0s 71ms/step
+Message: Congratulations! You've won a $1000 Walmart gift card. Click here to claim your prize.
+Prediction: 0.9950304627418518
+Label: spam
+1/1 ━━━━━━━━━━━━━━━━━━━━ 0s 62ms/step
+Message: Hey, are we still on for lunch tomorrow? It will just be 10€. Let me know.
+Prediction: 0.0018852289067581296
+Label: ham
+You passed the challenge. Great job!
